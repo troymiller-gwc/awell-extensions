@@ -2,7 +2,6 @@ import * as z from 'zod'
 import { optionalEmailSchema } from '../../../../src/utils/emailValidation'
 import {
   genderAtBirthSchema,
-  addressSchema,
   usStateForAddressSchema,
 } from '@metriport/api-sdk'
 
@@ -30,3 +29,20 @@ export const patientUpdateSchema = z
     id: z.string().min(1),
   })
   .merge(patientCreateSchema)
+
+/**
+ * The HIEs a Patient can be enrolled with for real-time (ADT) monitoring.
+ * Metriport currently supports CommonWell for Admission, Discharge and
+ * Transfer (ADT) notifications.
+ */
+export const adtSubscriptionSchema = z.enum(['commonwell'])
+
+export const enrollRealTimeMonitoringSchema = patientCreateSchema.merge(
+  z.object({
+    adtSubscription: adtSubscriptionSchema.default('commonwell'),
+  }),
+)
+
+export type EnrollRealTimeMonitoring = z.infer<
+  typeof enrollRealTimeMonitoringSchema
+>

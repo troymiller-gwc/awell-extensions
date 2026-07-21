@@ -25,6 +25,12 @@ Creates a Patient in Metriport for the specified Facility where the Patient is r
 
 Visit [endpoint docs](https://docs.metriport.com/medical-api/api-reference/patient/create-patient) for more info.
 
+## Enroll Real-time Monitoring
+
+Creates a Patient in Metriport and enrolls them in real-time (ADT) monitoring for the specified Facility. Real-time monitoring is enabled by subscribing the Patient to Admission, Discharge and Transfer (ADT) notifications from the selected HIE (CommonWell).
+
+Visit [endpoint docs](https://docs.metriport.com/medical-api/api-reference/patient/create-patient) for more info.
+
 ## Update Patient
 
 Updates the specified Patient.

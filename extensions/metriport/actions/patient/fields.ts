@@ -64,6 +64,26 @@ export const createFields = {
   },
 } satisfies Record<string, Field>
 
+export const enrollRealTimeMonitoringFields = {
+  ...createFields,
+  adtSubscription: {
+    id: 'adtSubscription',
+    label: 'ADT Subscription',
+    description:
+      'The HIE to enroll the Patient with for real-time (ADT) monitoring. Defaults to CommonWell.',
+    type: FieldType.STRING,
+    required: false,
+    options: {
+      dropdownOptions: [
+        {
+          value: 'commonwell',
+          label: 'CommonWell',
+        },
+      ],
+    },
+  },
+} satisfies Record<string, Field>
+
 export const updateFields = {
   id: {
     id: 'id',
